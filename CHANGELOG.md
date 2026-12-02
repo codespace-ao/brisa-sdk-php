@@ -1,5 +1,11 @@
 # Alterações
 
+## 0.3.0 (por publicar)
+
+- Filiais: `$brisa->branches` (`list`, `get`, `create`, `update`, `setActive`); a opção `branch` do cliente e de cada pedido envia `X-Brisa-Branch` (série e armazém da filial); `branch` nas listas de documentos.
+- Stock por filial: `$brisa->products->levels($code)`, `warehouse` nos movimentos e `$brisa->stock->transfer()` (entre filiais, emite uma Guia de Transporte).
+- Requer a API de 1 de dezembro de 2026 ou posterior para filiais; contra uma anterior, tudo o resto continua a funcionar.
+
 ## 0.2.0 (por publicar)
 
 - PDF: formatos `a5` (o A4 reduzido a meia folha), `thermal80` (rolo de 80 mm, igual a `thermal`) e `thermal58` (rolo de 58 mm).

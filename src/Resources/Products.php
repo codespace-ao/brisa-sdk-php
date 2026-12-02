@@ -45,6 +45,12 @@ final class Products extends Resource
      * @param array<string, mixed> $body ex.: ['type' => 'IN', 'quantity' => 10, 'note' => '...']
      * @return array<string, mixed>
      */
+    /** @return list<array{warehouse: string, branch: string, branchName: string, headOffice: bool, quantity: int|float}> o stock do artigo em cada armazém (filial) */
+    public function levels(string $code, array $options = []): array
+    {
+        return $this->http->request('GET', '/api/v1/products/' . self::seg($code) . '/levels', [], $options)->data;
+    }
+
     public function moveStock(string $code, array $body, array $options = []): array
     {
         return $this->http->request('POST', '/api/v1/products/' . self::seg($code) . '/movements', ['body' => $body], self::withKey($options))->data;
