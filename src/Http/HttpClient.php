@@ -28,6 +28,7 @@ final class HttpClient
     private readonly float $maxRetryDelay;
     /** @var array<string, string> */
     private readonly array $headers;
+    private readonly ?string $branch;
     private readonly Transport $transport;
     /** @var callable(float): void */
     private $sleep;
@@ -48,6 +49,7 @@ final class HttpClient
         $this->maxRetries = (int) ($options['maxRetries'] ?? 2);
         $this->maxRetryDelay = (float) ($options['maxRetryDelay'] ?? 60.0);
         $this->headers = (array) ($options['headers'] ?? []);
+        $this->branch = isset($options['branch']) && $options['branch'] !== '' ? (string) $options['branch'] : null;
         $this->transport = $options['transport'] ?? new CurlTransport();
         $this->sleep = $options['sleep'] ?? static function (float $seconds): void {
             usleep((int) round($seconds * 1_000_000));
@@ -96,7 +98,7 @@ final class HttpClient
 
     /**
      * @param array{query?: array<string, mixed>|null, body?: mixed, as?: 'json'|'text'|'bytes', accept?: string} $request
-     * @param array{idempotencyKey?: string, timeout?: float, maxRetries?: int, headers?: array<string, string>} $options
+     * @param array{idempotencyKey?: string, timeout?: float, maxRetries?: int, headers?: array<string, string>, branch?: string} $options
      */
     public function request(string $method, string $path, array $request = [], array $options = []): ApiResponse
     {
@@ -110,6 +112,10 @@ final class HttpClient
             $this->headers,
             $options['headers'] ?? [],
         );
+        $branch = $options['branch'] ?? $this->branch;
+        if ($branch !== null && $branch !== '') {
+            $headers['X-Brisa-Branch'] = (string) $branch;
+        }
         if (isset($options['idempotencyKey'])) {
             $headers['Idempotency-Key'] = $options['idempotencyKey'];
         }

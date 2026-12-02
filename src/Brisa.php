@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Brisa;
 
 use Brisa\Http\HttpClient;
+use Brisa\Resources\Branches;
 use Brisa\Resources\Catalog;
 use Brisa\Resources\Clients;
 use Brisa\Resources\Documents;
 use Brisa\Resources\Products;
 use Brisa\Resources\Saft;
+use Brisa\Resources\Stock;
 
 /**
  * Cliente da API Brisa.
@@ -21,13 +23,15 @@ use Brisa\Resources\Saft;
  */
 final class Brisa
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     public readonly Documents $documents;
     public readonly Clients $clients;
     public readonly Products $products;
     public readonly Catalog $catalog;
     public readonly Saft $saft;
+    public readonly Branches $branches;
+    public readonly Stock $stock;
     private readonly HttpClient $http;
 
     /**
@@ -38,12 +42,14 @@ final class Brisa
      *     maxRetries?: int,
      *     maxRetryDelay?: float,
      *     headers?: array<string, string>,
+     *     branch?: string,
      *     transport?: \Brisa\Http\Transport,
      *     sleep?: callable(float): void
      * } $options
      *   - `apiKey`: a chave de API (`brk_...` em produção, `brk_sbx...` na sandbox). Por omissão, a variável de ambiente `BRISA_API_KEY`.
      *   - `baseUrl`: por omissão `https://api.brisa.ao` (ou `BRISA_API_URL`). A chave escolhe o ambiente, não o endereço.
      *   - `timeout`: segundos de cada tentativa (30). `maxRetries`: repetições em 429, 502, 503 e falhas de rede (2).
+     *   - `branch`: o código da filial onde trabalha (`X-Brisa-Branch`): os documentos saem na série dela e movem o stock do seu armazém. Sem ele, a Sede. Cada pedido pode trazer a sua em `['branch' => ...]`.
      *   - `maxRetryDelay`: espera máxima aceite de um `Retry-After`, em segundos (60); acima disso o erro sobe logo.
      */
     public function __construct(array $options = [])
@@ -54,6 +60,8 @@ final class Brisa
         $this->products = new Products($this->http);
         $this->catalog = new Catalog($this->http);
         $this->saft = new Saft($this->http, $options['sleep'] ?? null);
+        $this->branches = new Branches($this->http);
+        $this->stock = new Stock($this->http);
     }
 
     public function baseUrl(): string

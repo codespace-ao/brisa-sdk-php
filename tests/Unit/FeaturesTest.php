@@ -118,7 +118,7 @@ final class FeaturesTest extends TestCase
 
     public function testTheVersionIsTheOneTheChangelogSays(): void
     {
-        self::assertSame('0.2.0', Brisa::VERSION);
-        self::assertStringContainsString('## 0.2.0', (string) file_get_contents(__DIR__ . '/../../CHANGELOG.md'));
+        self::assertSame('0.3.0', Brisa::VERSION);
+        self::assertStringContainsString('## 0.3.0', (string) file_get_contents(__DIR__ . '/../../CHANGELOG.md'));
     }
 }
