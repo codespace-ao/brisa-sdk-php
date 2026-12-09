@@ -8,7 +8,10 @@ namespace Brisa\Resources;
 final class Documents extends Resource
 {
     /**
-     * Emite `FT`, `FR`, `TV` ou `PF` (`POST /api/v1/documents`). Permissão `invoices.issue`.
+     * Emite um documento (`POST /api/v1/documents`): os tipos abertos para a empresa estão em `types()`. Permissão `invoices.issue`.
+     *
+     * Numa empresa no regime de exclusão do IVA (`$brisa->company()['ivaRegime'] === 'exclusao'`) uma linha com IVA cobrado é recusada (`RuleException`,
+     * campo `taxes`) e as linhas isentas sem motivo levam `M04`.
      *
      * Venda direta (`FR`, `TV`): `payment` é um meio e o valor entregue (`['method' => 'cash', 'amountReceived' => 200]`) **ou** vários meios ao mesmo tempo
      * (`['payments' => [['method' => 'debit_card', 'amount' => 50], ['method' => 'cash', 'amount' => 100]]]`, até 6), nunca os dois. O que se paga cobre o
@@ -24,6 +27,29 @@ final class Documents extends Resource
     public function issue(array $body, array $options = []): array
     {
         return $this->http->request('POST', '/api/v1/documents', ['body' => $body], self::withKey($options))->data;
+    }
+
+    /**
+     * Os totais que a API emitiria para estas linhas, sem gravar nada (`POST /api/v1/documents/preview`): mostre estes, não uma soma sua.
+     * Permissão `invoices.create`, `invoices.issue` ou `pos.use`.
+     *
+     * @param array<string, mixed> $body as linhas e o cliente, como em `issue`
+     * @return array<string, mixed> `lines` (cada uma com `netTotal`, `taxTotal`, `grossTotal`, `ivaPercentage`, `exemptionCode`...) e `totals`
+     */
+    public function preview(array $body, array $options = []): array
+    {
+        return $this->http->request('POST', '/api/v1/documents/preview', ['body' => $body], $options)->data;
+    }
+
+    /**
+     * Os tipos de documento e se a empresa os pode emitir agora (`GET /api/v1/documents/types`).
+     *
+     * @return list<array<string, mixed>> cada um com `code`, `title`, `open`, `closedReason`, `requiresIdentifiedCustomer`, `paidAtIssue`,
+     *   `settledByReceipt`, `creditable` e `movesStock`
+     */
+    public function types(array $options = []): array
+    {
+        return $this->http->request('GET', '/api/v1/documents/types', [], $options)->data;
     }
 
     /**
