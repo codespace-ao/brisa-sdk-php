@@ -894,7 +894,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/Draft"
+                  "$ref" : "#/components/schemas/DraftsDraft"
                 }
               }
             }
@@ -939,7 +939,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/Draft"
+                  "$ref" : "#/components/schemas/DraftsDraft"
                 }
               }
             }
@@ -1028,6 +1028,70 @@
         "responses" : {
           "200" : {
             "description" : "OK"
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/company/signing-key" : {
+      "get" : {
+        "tags" : [ "Empresa" ],
+        "operationId" : "signingKey",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SigningKey"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Empresa" ],
+        "operationId" : "putSigningKey",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SigningKeyRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SigningKey"
+                }
+              }
+            }
           },
           "default" : {
             "description" : "Erro (RFC 9457)",
@@ -1337,7 +1401,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/ActiveRequest"
+                "$ref" : "#/components/schemas/MasterdataControllersActiveRequest"
               }
             }
           },
@@ -1417,7 +1481,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/ActiveRequest"
+                "$ref" : "#/components/schemas/MasterdataControllersActiveRequest"
               }
             }
           },
@@ -1658,6 +1722,132 @@
         }
       }
     },
+    "/api/v1/branches/{code}" : {
+      "get" : {
+        "tags" : [ "branches" ],
+        "operationId" : "get_9",
+        "parameters" : [ {
+          "name" : "code",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Branch"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "branches" ],
+        "operationId" : "update_6",
+        "parameters" : [ {
+          "name" : "code",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BranchControllersBranchRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Branch"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/branches/{code}/active" : {
+      "put" : {
+        "tags" : [ "branches" ],
+        "operationId" : "active_1",
+        "parameters" : [ {
+          "name" : "code",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BranchControllersActiveRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Branch"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/access/users/{id}/status" : {
       "put" : {
         "tags" : [ "Utilizadores e permissões" ],
@@ -1723,6 +1913,53 @@
             "application/json" : {
               "schema" : {
                 "$ref" : "#/components/schemas/AccessControllersRolesRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/access/users/{id}/branch" : {
+      "put" : {
+        "tags" : [ "Utilizadores e permissões" ],
+        "operationId" : "setBranch",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AccessControllersApiBranchRequest"
               }
             }
           },
@@ -2089,6 +2326,59 @@
         }
       }
     },
+    "/admin/tenants/{id}/capabilities" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "capabilities",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CapabilitiesRequest"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "setCapabilities",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CapabilitiesRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
     "/admin/team/roles/{key}" : {
       "put" : {
         "tags" : [ "Operador da plataforma" ],
@@ -2343,6 +2633,61 @@
         }
       }
     },
+    "/admin/sales/leads/{id}" : {
+      "put" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "update_7",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SalesLeadsDraft"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Lead"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "delete_4",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
     "/admin/plans/{code}" : {
       "put" : {
         "tags" : [ "Operador da plataforma" ],
@@ -2392,6 +2737,98 @@
         "responses" : {
           "200" : {
             "description" : "OK"
+          }
+        }
+      }
+    },
+    "/admin/announcements/{id}" : {
+      "put" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "update_8",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnnouncementControllersDraft"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Announcement"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "delete_5",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
+    "/admin/announcements/{id}/published" : {
+      "put" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "publish",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Publish"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Announcement"
+                }
+              }
+            }
           }
         }
       }
@@ -2780,7 +3217,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/Activity"
+                "$ref" : "#/components/schemas/TicketControllersActivity"
               }
             }
           },
@@ -2869,6 +3306,52 @@
         }
       }
     },
+    "/api/v1/stock/transfers" : {
+      "post" : {
+        "tags" : [ "stock" ],
+        "operationId" : "create",
+        "parameters" : [ {
+          "name" : "Idempotency-Key",
+          "in" : "header",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TransferRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Transfer"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sandbox" : {
       "get" : {
         "tags" : [ "Sandbox" ],
@@ -2898,7 +3381,7 @@
       },
       "post" : {
         "tags" : [ "Sandbox" ],
-        "operationId" : "create",
+        "operationId" : "create_1",
         "responses" : {
           "default" : {
             "description" : "Erro (RFC 9457)",
@@ -3181,7 +3664,7 @@
       },
       "post" : {
         "tags" : [ "Sandbox" ],
-        "operationId" : "create_1",
+        "operationId" : "create_2",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3248,7 +3731,7 @@
       },
       "post" : {
         "tags" : [ "Webhooks" ],
-        "operationId" : "create_2",
+        "operationId" : "create_3",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3407,7 +3890,7 @@
       },
       "post" : {
         "tags" : [ "Chaves de API" ],
-        "operationId" : "create_3",
+        "operationId" : "create_4",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3474,7 +3957,7 @@
       },
       "post" : {
         "tags" : [ "Sandbox" ],
-        "operationId" : "create_4",
+        "operationId" : "create_5",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3993,7 +4476,7 @@
       },
       "post" : {
         "tags" : [ "Encomendas" ],
-        "operationId" : "create_5",
+        "operationId" : "create_6",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -4372,7 +4855,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "issued", "paid", "cancelled", "rectified" ]
+            "enum" : [ "issued", "paid", "cancelled", "rectified", "rejected" ]
           }
         }, {
           "name" : "from",
@@ -4791,6 +5274,60 @@
         }
       }
     },
+    "/api/v1/documents/{id}/convert" : {
+      "post" : {
+        "tags" : [ "Documentos" ],
+        "operationId" : "convert",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "Idempotency-Key",
+          "in" : "header",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ConvertRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/IssuedResponse"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/documents/{id}/cancel" : {
       "post" : {
         "tags" : [ "Documentos" ],
@@ -4952,7 +5489,7 @@
       },
       "post" : {
         "tags" : [ "Documentos" ],
-        "operationId" : "create_6",
+        "operationId" : "create_7",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -4969,7 +5506,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/Draft"
+                  "$ref" : "#/components/schemas/DraftsDraft"
                 }
               }
             }
@@ -5117,7 +5654,7 @@
       },
       "post" : {
         "tags" : [ "Clientes" ],
-        "operationId" : "create_7",
+        "operationId" : "create_8",
         "parameters" : [ {
           "name" : "Idempotency-Key",
           "in" : "header",
@@ -5303,6 +5840,73 @@
         }
       }
     },
+    "/api/v1/branches" : {
+      "get" : {
+        "tags" : [ "branches" ],
+        "operationId" : "list_11",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Branch"
+                  }
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "branches" ],
+        "operationId" : "create_9",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BranchControllersBranchRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Branch"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/agt/documents/validate" : {
       "post" : {
         "tags" : [ "AGT" ],
@@ -5400,7 +6004,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CreatedUser"
+                  "type" : "object"
                 }
               }
             }
@@ -5511,10 +6115,66 @@
         }
       }
     },
+    "/api/v1/access/invitations/{id}/resend" : {
+      "post" : {
+        "tags" : [ "Utilizadores e permissões" ],
+        "operationId" : "resendInvitation",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Invitation"
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users/unconfirmed/{subject}/resend" : {
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "resend",
+        "parameters" : [ {
+          "name" : "subject",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
     "/admin/tenants" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "list_11",
+        "operationId" : "list_12",
         "parameters" : [ {
           "name" : "params",
           "in" : "query",
@@ -5538,7 +6198,7 @@
       },
       "post" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "create_8",
+        "operationId" : "create_10",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -5559,6 +6219,85 @@
                   "additionalProperties" : {
                     "type" : "string"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/tenants/{tenantId}/legacy-documents" : {
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "importDocuments",
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/Input"
+                }
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "integer",
+                    "format" : "int32"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/tenants/{tenantId}/legacy-documents/promote" : {
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "promote",
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PromoteRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PromoteResult"
                 }
               }
             }
@@ -5985,7 +6724,7 @@
     "/admin/tenants/{id}/invoices/{docId}/resend" : {
       "post" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "resend",
+        "operationId" : "resend_1",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -6394,7 +7133,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/Activity"
+                "$ref" : "#/components/schemas/TicketControllersActivity"
               }
             }
           },
@@ -6418,6 +7157,174 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/Ticked"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sales/leads" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "leads",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Lead"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "create_11",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SalesLeadsDraft"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Lead"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sales/leads/{id}/activities" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "activities",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SalesLeadsActivity"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "log",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Log"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Lead"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sales/leads/import" : {
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "importAll",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Import"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Imported"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sales/leads/ensure" : {
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "ensure",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SalesLeadsDraft"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Lead"
                 }
               }
             }
@@ -6607,6 +7514,147 @@
         }
       }
     },
+    "/admin/announcements" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "all",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Announcement"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "create_12",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnnouncementControllersDraft"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Announcement"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/v1/invitations/{id}/decline" : {
+      "post" : {
+        "tags" : [ "Outros" ],
+        "operationId" : "decline",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
+    "/account/v1/invitations/{id}/accept" : {
+      "post" : {
+        "tags" : [ "Outros" ],
+        "operationId" : "accept",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Accepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/v1/companies" : {
+      "get" : {
+        "tags" : [ "Outros" ],
+        "operationId" : "companies",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Company"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Outros" ],
+        "operationId" : "create_13",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewCompany"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Company"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/users/{id}/avatar" : {
       "get" : {
         "tags" : [ "Utilizadores" ],
@@ -6655,7 +7703,7 @@
     "/api/v1/support/tickets/{id}" : {
       "get" : {
         "tags" : [ "Suporte" ],
-        "operationId" : "get_9",
+        "operationId" : "get_10",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -7131,7 +8179,7 @@
     "/api/v1/api-keys/{id}" : {
       "get" : {
         "tags" : [ "Chaves de API" ],
-        "operationId" : "get_10",
+        "operationId" : "get_11",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -7196,7 +8244,7 @@
     "/api/v1/sandbox/api-keys/{id}" : {
       "get" : {
         "tags" : [ "Sandbox" ],
-        "operationId" : "get_11",
+        "operationId" : "get_12",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -7323,7 +8371,7 @@
     "/api/v1/saft/exports/{id}" : {
       "get" : {
         "tags" : [ "SAF-T" ],
-        "operationId" : "get_12",
+        "operationId" : "get_13",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -7531,6 +8579,13 @@
           }
         }, {
           "name" : "format",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "branch",
           "in" : "query",
           "required" : false,
           "schema" : {
@@ -7823,7 +8878,7 @@
     "/api/v1/public/showcase" : {
       "get" : {
         "tags" : [ "Público" ],
-        "operationId" : "list_12",
+        "operationId" : "list_13",
         "responses" : {
           "200" : {
             "description" : "OK",
@@ -7957,6 +9012,45 @@
         }
       }
     },
+    "/api/v1/products/{code}/levels" : {
+      "get" : {
+        "tags" : [ "Produtos" ],
+        "operationId" : "levels",
+        "parameters" : [ {
+          "name" : "code",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Level"
+                  }
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/platform" : {
       "get" : {
         "tags" : [ "Plataforma" ],
@@ -7991,7 +9085,7 @@
     "/api/v1/payments/{reference}" : {
       "get" : {
         "tags" : [ "Pagamentos" ],
-        "operationId" : "get_13",
+        "operationId" : "get_14",
         "parameters" : [ {
           "name" : "reference",
           "in" : "path",
@@ -8147,7 +9241,7 @@
     "/api/v1/notifications" : {
       "get" : {
         "tags" : [ "Notificações" ],
-        "operationId" : "list_13",
+        "operationId" : "list_14",
         "parameters" : [ {
           "name" : "unread",
           "in" : "query",
@@ -8343,7 +9437,7 @@
     "/api/v1/documents/{id}" : {
       "get" : {
         "tags" : [ "Documentos" ],
-        "operationId" : "get_14",
+        "operationId" : "get_15",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -8534,14 +9628,14 @@
           "200" : {
             "description" : "OK",
             "content" : {
-              "application/xml" : {
-                "schema" : {
-                  "type" : "string"
-                }
-              },
               "application/json" : {
                 "schema" : {
                   "type" : "object"
+                }
+              },
+              "application/xml" : {
+                "schema" : {
+                  "type" : "string"
                 }
               }
             }
@@ -8654,6 +9748,37 @@
         }
       }
     },
+    "/api/v1/documents/types" : {
+      "get" : {
+        "tags" : [ "Documentos" ],
+        "operationId" : "types",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TypeInfo"
+                  }
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/documents/printer" : {
       "get" : {
         "tags" : [ "Documentos" ],
@@ -8713,7 +9838,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "issued", "paid", "cancelled", "rectified" ]
+            "enum" : [ "issued", "paid", "cancelled", "rectified", "rejected" ]
           }
         }, {
           "name" : "from",
@@ -8800,7 +9925,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "issued", "paid", "cancelled", "rectified" ]
+            "enum" : [ "issued", "paid", "cancelled", "rectified", "rejected" ]
           }
         }, {
           "name" : "from",
@@ -8881,37 +10006,6 @@
                 "schema" : {
                   "type" : "object",
                   "additionalProperties" : { }
-                }
-              }
-            }
-          },
-          "default" : {
-            "description" : "Erro (RFC 9457)",
-            "content" : {
-              "application/problem+json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/company/signing-key" : {
-      "get" : {
-        "tags" : [ "Empresa" ],
-        "operationId" : "signingKey",
-        "responses" : {
-          "200" : {
-            "description" : "OK",
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "type" : "object",
-                  "additionalProperties" : {
-                    "type" : "string"
-                  }
                 }
               }
             }
@@ -9118,6 +10212,37 @@
         }
       }
     },
+    "/api/v1/catalog/stamp-verbas" : {
+      "get" : {
+        "tags" : [ "Catálogo e impostos" ],
+        "operationId" : "stampVerbas",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Verba"
+                  }
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/catalog/products" : {
       "get" : {
         "tags" : [ "Catálogo e impostos" ],
@@ -9222,7 +10347,7 @@
     "/api/v1/audit" : {
       "get" : {
         "tags" : [ "Auditoria" ],
-        "operationId" : "list_14",
+        "operationId" : "list_15",
         "parameters" : [ {
           "name" : "params",
           "in" : "query",
@@ -9304,6 +10429,37 @@
                   "type" : "array",
                   "items" : {
                     "$ref" : "#/components/schemas/ActionCount"
+                  }
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/announcements" : {
+      "get" : {
+        "tags" : [ "announcements" ],
+        "operationId" : "list_16",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Announcement"
                   }
                 }
               }
@@ -9551,10 +10707,41 @@
         }
       }
     },
+    "/api/v1/access/invitations" : {
+      "get" : {
+        "tags" : [ "Utilizadores e permissões" ],
+        "operationId" : "invitations",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Invitation"
+                  }
+                }
+              }
+            }
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/users" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "list_15",
+        "operationId" : "list_17",
         "parameters" : [ {
           "name" : "params",
           "in" : "query",
@@ -9570,6 +10757,32 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/PeopleControllersAdminUsersPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users/unconfirmed" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "list_18",
+        "parameters" : [ {
+          "name" : "params",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/String"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PeopleControllersUnconfirmedPage"
                 }
               }
             }
@@ -9599,6 +10812,35 @@
                 }
               }
             }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "deleteTenant",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "string"
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
           }
         }
       }
@@ -9912,6 +11154,35 @@
         }
       }
     },
+    "/admin/tenants/{id}/branches" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "branches",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Branch"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/tenants/{id}/activity" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
@@ -10046,7 +11317,7 @@
     "/admin/team/log" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "log",
+        "operationId" : "log_1",
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
@@ -10077,7 +11348,7 @@
     "/admin/support/tickets" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "list_16",
+        "operationId" : "list_19",
         "parameters" : [ {
           "name" : "params",
           "in" : "query",
@@ -10103,7 +11374,7 @@
     "/admin/support/tickets/{id}" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "get_15",
+        "operationId" : "get_16",
         "parameters" : [ {
           "name" : "id",
           "in" : "path",
@@ -10288,10 +11559,70 @@
         }
       }
     },
+    "/admin/stream" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "stream_3",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/event-stream;charset=UTF-8" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SseEmitter"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sales/pipeline" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "pipeline",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Prospect"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sales/activities/recent" : {
+      "get" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "recent",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SalesLeadsActivity"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/payments" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "list_17",
+        "operationId" : "list_20",
         "parameters" : [ {
           "name" : "params",
           "in" : "query",
@@ -10317,7 +11648,7 @@
     "/admin/payments/{reference}" : {
       "get" : {
         "tags" : [ "Operador da plataforma" ],
-        "operationId" : "get_16",
+        "operationId" : "get_17",
         "parameters" : [ {
           "name" : "reference",
           "in" : "path",
@@ -10628,6 +11959,27 @@
         }
       }
     },
+    "/account/v1/invitations" : {
+      "get" : {
+        "tags" : [ "Outros" ],
+        "operationId" : "invitations_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Invitation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/tours/{key}" : {
       "delete" : {
         "tags" : [ "O próprio utilizador" ],
@@ -10694,6 +12046,63 @@
         }
       }
     },
+    "/api/v1/access/invitations/{id}" : {
+      "delete" : {
+        "tags" : [ "Utilizadores e permissões" ],
+        "operationId" : "cancelInvitation",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "default" : {
+            "description" : "Erro (RFC 9457)",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/tenants/{id}/users/{userId}" : {
+      "delete" : {
+        "tags" : [ "Operador da plataforma" ],
+        "operationId" : "deleteUser_1",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
     "/admin/mail/{id}" : {
       "delete" : {
         "tags" : [ "Operador da plataforma" ],
@@ -10717,37 +12126,13 @@
   },
   "components" : {
     "schemas" : {
-      "CreatedUser" : {
+      "AccessControllersApiBranchRequest" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "subject" : {
-            "type" : "string"
-          },
-          "email" : {
-            "type" : "string"
-          },
-          "name" : {
-            "type" : "string"
-          },
-          "status" : {
-            "type" : "string"
-          },
-          "roles" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "avatarAt" : {
+          "branch" : {
             "type" : "string",
-            "format" : "date-time"
-          },
-          "temporaryPassword" : {
-            "type" : "string"
+            "maxLength" : 10,
+            "minLength" : 0
           }
         }
       },
@@ -10755,6 +12140,9 @@
         "type" : "object",
         "properties" : {
           "subject" : {
+            "type" : "string"
+          },
+          "tenantId" : {
             "type" : "string"
           },
           "user" : {
@@ -10869,6 +12257,49 @@
         },
         "required" : [ "email", "name", "roles" ]
       },
+      "Accepted" : {
+        "type" : "object",
+        "properties" : {
+          "tenantId" : {
+            "type" : "string"
+          },
+          "tenantName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Company" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "nif" : {
+            "type" : "string"
+          },
+          "current" : {
+            "type" : "boolean"
+          },
+          "lastUsedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "NewCompany" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "name" ]
+      },
       "ValidateRequest" : {
         "type" : "object",
         "properties" : {
@@ -10893,6 +12324,34 @@
           }
         },
         "required" : [ "action", "documentNo" ]
+      },
+      "AnnouncementControllersDraft" : {
+        "type" : "object",
+        "properties" : {
+          "title" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "linkLabel" : {
+            "type" : "string"
+          },
+          "linkPath" : {
+            "type" : "string"
+          },
+          "audience" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Publish" : {
+        "type" : "object",
+        "properties" : {
+          "published" : {
+            "type" : "boolean"
+          }
+        }
       },
       "ApiKeyRequest" : {
         "type" : "object",
@@ -10955,6 +12414,50 @@
             "minLength" : 0
           }
         }
+      },
+      "BranchControllersActiveRequest" : {
+        "type" : "object",
+        "properties" : {
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "BranchControllersBranchRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "maxLength" : 10,
+            "minLength" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "address" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "city" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "phone" : {
+            "type" : "string",
+            "maxLength" : 30,
+            "minLength" : 0
+          },
+          "agtEstablishmentNumber" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "agtEstablishmentNumber", "name" ]
       },
       "IssuedResponse" : {
         "type" : "object",
@@ -11058,6 +12561,38 @@
           }
         }
       },
+      "TypeInfo" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "open" : {
+            "type" : "boolean"
+          },
+          "closedReason" : {
+            "type" : "string"
+          },
+          "requiresIdentifiedCustomer" : {
+            "type" : "boolean"
+          },
+          "paidAtIssue" : {
+            "type" : "boolean"
+          },
+          "settledByReceipt" : {
+            "type" : "boolean"
+          },
+          "creditable" : {
+            "type" : "boolean"
+          },
+          "movesStock" : {
+            "type" : "boolean"
+          }
+        }
+      },
       "CreditRequest" : {
         "type" : "object",
         "properties" : {
@@ -11156,7 +12691,7 @@
             "$ref" : "#/components/schemas/IssuedResponse"
           },
           "draft" : {
-            "$ref" : "#/components/schemas/Draft"
+            "$ref" : "#/components/schemas/DraftsDraft"
           }
         }
       },
@@ -11276,6 +12811,25 @@
         },
         "required" : [ "name", "nif" ]
       },
+      "ConvertRequest" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "FT|FR"
+          },
+          "payment" : {
+            "$ref" : "#/components/schemas/DtosPayment"
+          },
+          "notes" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "type" ]
+      },
       "CreateTenantRequest" : {
         "type" : "object",
         "properties" : {
@@ -11356,7 +12910,7 @@
           "type" : {
             "type" : "string",
             "minLength" : 1,
-            "pattern" : "FT|FR|TV|PF"
+            "pattern" : "[A-Z]{2}"
           },
           "issueDate" : {
             "type" : "string",
@@ -11424,6 +12978,24 @@
           },
           "printBankDetails" : {
             "type" : "boolean"
+          },
+          "corrects" : {
+            "type" : "string",
+            "maxLength" : 60,
+            "minLength" : 0
+          },
+          "sources" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "maxLength" : 60,
+              "minLength" : 0
+            },
+            "maxItems" : 100,
+            "minItems" : 0
+          },
+          "transport" : {
+            "$ref" : "#/components/schemas/Transport"
           }
         },
         "required" : [ "lines", "type" ]
@@ -11438,7 +13010,7 @@
           },
           "description" : {
             "type" : "string",
-            "maxLength" : 300,
+            "maxLength" : 200,
             "minLength" : 0
           },
           "quantity" : {
@@ -11493,6 +13065,11 @@
           "reason" : {
             "type" : "string",
             "maxLength" : 300,
+            "minLength" : 0
+          },
+          "warehouse" : {
+            "type" : "string",
+            "maxLength" : 10,
             "minLength" : 0
           }
         },
@@ -11654,12 +13231,10 @@
           },
           "calculationOrder" : {
             "type" : "integer",
-            "format" : "int32",
-            "maximum" : 10,
-            "minimum" : 1
+            "format" : "int32"
           }
         },
-        "required" : [ "calculationOrder", "name", "percentage", "taxCode", "taxType" ]
+        "required" : [ "name", "percentage", "taxCode", "taxType" ]
       },
       "TenantStatusRequest" : {
         "type" : "object",
@@ -11672,7 +13247,40 @@
         },
         "required" : [ "status" ]
       },
-      "ActiveRequest" : {
+      "Transport" : {
+        "type" : "object",
+        "properties" : {
+          "loadPlace" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "loadAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "unloadPlace" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "unloadAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "vehiclePlate" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          },
+          "assetCode" : {
+            "type" : "string",
+            "maxLength" : 60,
+            "minLength" : 0
+          }
+        }
+      },
+      "MasterdataControllersActiveRequest" : {
         "type" : "object",
         "properties" : {
           "active" : {
@@ -11680,6 +13288,17 @@
           }
         },
         "required" : [ "active" ]
+      },
+      "Verba" : {
+        "type" : "object",
+        "properties" : {
+          "verba" : {
+            "type" : "string"
+          },
+          "percentage" : {
+            "type" : "number"
+          }
+        }
       },
       "CatalogProductRequest" : {
         "type" : "object",
@@ -12440,6 +14059,56 @@
           }
         }
       },
+      "PeopleControllersUnconfirmedPage" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PeopleControllersUnconfirmedRow"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "PeopleControllersUnconfirmedRow" : {
+        "type" : "object",
+        "properties" : {
+          "subject" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "tenantId" : {
+            "type" : "string"
+          },
+          "tenantName" : {
+            "type" : "string"
+          }
+        }
+      },
       "PlatformControllersCancelRequest" : {
         "type" : "object",
         "properties" : {
@@ -12573,6 +14242,11 @@
           },
           "active" : {
             "type" : "boolean"
+          },
+          "maxBranches" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : -1
           }
         },
         "required" : [ "billingDays", "code", "name", "price" ]
@@ -12742,6 +14416,111 @@
         },
         "required" : [ "from", "to" ]
       },
+      "Import" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SalesLeadsDraft"
+            }
+          }
+        }
+      },
+      "Prospect" : {
+        "type" : "object",
+        "properties" : {
+          "key" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "tenantId" : {
+            "type" : "string"
+          },
+          "subject" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "company" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "nif" : {
+            "type" : "string"
+          },
+          "nifVerified" : {
+            "type" : "boolean"
+          },
+          "subscription" : {
+            "$ref" : "#/components/schemas/Sub"
+          },
+          "payment" : {
+            "$ref" : "#/components/schemas/Pay"
+          },
+          "usage" : {
+            "$ref" : "#/components/schemas/Usage"
+          },
+          "lead" : {
+            "$ref" : "#/components/schemas/Lead"
+          }
+        }
+      },
+      "Usage" : {
+        "type" : "object",
+        "properties" : {
+          "documents" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "lastDocumentAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "products" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "clients" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "users" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ownerName" : {
+            "type" : "string"
+          },
+          "ownerEmail" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "eInvoicing" : {
+            "type" : "boolean"
+          }
+        }
+      },
       "SandboxState" : {
         "type" : "object",
         "properties" : {
@@ -12752,6 +14531,21 @@
             "type" : "string"
           }
         }
+      },
+      "CapabilitiesRequest" : {
+        "type" : "object",
+        "properties" : {
+          "capabilities" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            },
+            "maxItems" : 3,
+            "minItems" : 0,
+            "uniqueItems" : true
+          }
+        },
+        "required" : [ "capabilities" ]
       },
       "NifRequest" : {
         "type" : "object",
@@ -12787,6 +14581,36 @@
           },
           "signingKey" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "SigningKey" : {
+        "type" : "object",
+        "properties" : {
+          "publicKeyPem" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "fromAgt" : {
+            "type" : "boolean"
+          },
+          "activatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "agtCheck" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SigningKeyRequest" : {
+        "type" : "object",
+        "properties" : {
+          "privateKeyPem" : {
+            "type" : "string"
           }
         }
       },
@@ -12936,7 +14760,7 @@
         },
         "required" : [ "roles" ]
       },
-      "Activity" : {
+      "TicketControllersActivity" : {
         "type" : "object",
         "properties" : {
           "typing" : {
@@ -13045,6 +14869,49 @@
           }
         },
         "required" : [ "message" ]
+      },
+      "LineRequest" : {
+        "type" : "object",
+        "properties" : {
+          "productCode" : {
+            "type" : "string",
+            "maxLength" : 60,
+            "minLength" : 0
+          },
+          "quantity" : {
+            "type" : "number",
+            "minimum" : 1.0E-4
+          }
+        },
+        "required" : [ "productCode", "quantity" ]
+      },
+      "TransferRequest" : {
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "type" : "string",
+            "maxLength" : 10,
+            "minLength" : 0
+          },
+          "to" : {
+            "type" : "string",
+            "maxLength" : 10,
+            "minLength" : 0
+          },
+          "movementStart" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LineRequest"
+            },
+            "maxItems" : 500,
+            "minItems" : 0
+          }
+        },
+        "required" : [ "lines", "to" ]
       },
       "RotateRequest" : {
         "type" : "object",
@@ -13293,6 +15160,9 @@
           "avatarAt" : {
             "type" : "string",
             "format" : "date-time"
+          },
+          "branch" : {
+            "type" : "string"
           }
         }
       },
@@ -13551,6 +15421,46 @@
           }
         }
       },
+      "Branch" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "address" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "agtEstablishmentNumber" : {
+            "type" : "string"
+          },
+          "headOffice" : {
+            "type" : "boolean"
+          },
+          "active" : {
+            "type" : "boolean"
+          },
+          "warehouseCode" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
       "BankDetails" : {
         "type" : "object",
         "properties" : {
@@ -13574,9 +15484,6 @@
           },
           "notes" : {
             "type" : "string"
-          },
-          "empty" : {
-            "type" : "boolean"
           }
         }
       },
@@ -13996,7 +15903,7 @@
           }
         }
       },
-      "Draft" : {
+      "DraftsDraft" : {
         "type" : "object",
         "properties" : {
           "summary" : {
@@ -14089,6 +15996,169 @@
           "issuedAt" : {
             "type" : "string",
             "format" : "date-time"
+          }
+        }
+      },
+      "Input" : {
+        "type" : "object",
+        "properties" : {
+          "legacyId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "number" : {
+            "type" : "string"
+          },
+          "issueDate" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "dueDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "customerTaxId" : {
+            "type" : "string"
+          },
+          "customerName" : {
+            "type" : "string"
+          },
+          "netTotal" : {
+            "type" : "number"
+          },
+          "taxTotal" : {
+            "type" : "number"
+          },
+          "grossTotal" : {
+            "type" : "number"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "agtStatus" : {
+            "type" : "string"
+          },
+          "hash" : {
+            "type" : "string"
+          },
+          "paymentMethod" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PromoteRequest" : {
+        "type" : "object",
+        "properties" : {
+          "series" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SeriesInput"
+            }
+          },
+          "productCodes" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "issuers" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "PromoteResult" : {
+        "type" : "object",
+        "properties" : {
+          "promoted" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "skipped" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Skipped"
+            }
+          },
+          "hashMismatches" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "series" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SeriesState"
+            }
+          }
+        }
+      },
+      "SeriesInput" : {
+        "type" : "object",
+        "properties" : {
+          "documentType" : {
+            "type" : "string"
+          },
+          "seriesCode" : {
+            "type" : "string"
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "firstNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lastNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lastIssued" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "SeriesState" : {
+        "type" : "object",
+        "properties" : {
+          "documentType" : {
+            "type" : "string"
+          },
+          "seriesCode" : {
+            "type" : "string"
+          },
+          "lastIssued" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "chainHead" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Skipped" : {
+        "type" : "object",
+        "properties" : {
+          "legacyId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "number" : {
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
           }
         }
       },
@@ -15010,6 +17080,26 @@
           }
         }
       },
+      "Level" : {
+        "type" : "object",
+        "properties" : {
+          "warehouse" : {
+            "type" : "string"
+          },
+          "branch" : {
+            "type" : "string"
+          },
+          "branchName" : {
+            "type" : "string"
+          },
+          "headOffice" : {
+            "type" : "boolean"
+          },
+          "quantity" : {
+            "type" : "number"
+          }
+        }
+      },
       "StockServiceProduct" : {
         "type" : "object",
         "properties" : {
@@ -15029,6 +17119,31 @@
             "type" : "string"
           },
           "quantity" : {
+            "type" : "number"
+          }
+        }
+      },
+      "Transfer" : {
+        "type" : "object",
+        "properties" : {
+          "documentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "documentNo" : {
+            "type" : "string"
+          },
+          "from" : {
+            "type" : "string"
+          },
+          "to" : {
+            "type" : "string"
+          },
+          "movementStart" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "value" : {
             "type" : "number"
           }
         }
@@ -15181,6 +17296,10 @@
           "users" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "branches" : {
+            "type" : "integer",
+            "format" : "int64"
           }
         }
       },
@@ -15251,6 +17370,45 @@
           "calculationOrder" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "Announcement" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "linkLabel" : {
+            "type" : "string"
+          },
+          "linkPath" : {
+            "type" : "string"
+          },
+          "audience" : {
+            "type" : "string"
+          },
+          "publishedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
           }
         }
       },
@@ -15549,6 +17707,50 @@
           "total" : {
             "type" : "integer",
             "format" : "int64"
+          }
+        }
+      },
+      "Invitation" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "tenantId" : {
+            "type" : "string"
+          },
+          "tenantName" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "roles" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "invitedBy" : {
+            "type" : "string"
+          },
+          "invitedByName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
           }
         }
       },
@@ -15953,6 +18155,10 @@
           "users" : {
             "type" : "integer",
             "format" : "int32"
+          },
+          "branches" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -16023,6 +18229,226 @@
           },
           "active" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "SalesLeadsActivity" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "leadId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "outcome" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "SalesLeadsDraft" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "company" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "tenantId" : {
+            "type" : "string"
+          },
+          "segment" : {
+            "type" : "string"
+          },
+          "stage" : {
+            "type" : "string"
+          },
+          "trialEndsOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "issuedInvoice" : {
+            "type" : "boolean"
+          },
+          "nextAction" : {
+            "type" : "string"
+          },
+          "nextAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "note" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Imported" : {
+        "type" : "object",
+        "properties" : {
+          "created" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "skipped" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "Lead" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "company" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "tenantId" : {
+            "type" : "string"
+          },
+          "segment" : {
+            "type" : "string"
+          },
+          "stage" : {
+            "type" : "string"
+          },
+          "trialEndsOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "issuedInvoice" : {
+            "type" : "boolean"
+          },
+          "attempts" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lastContactAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "nextAction" : {
+            "type" : "string"
+          },
+          "nextAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "note" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "Log" : {
+        "type" : "object",
+        "properties" : {
+          "kind" : {
+            "type" : "string"
+          },
+          "outcome" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "stage" : {
+            "type" : "string"
+          },
+          "issuedInvoice" : {
+            "type" : "boolean"
+          },
+          "nextAction" : {
+            "type" : "string"
+          },
+          "nextAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "Pay" : {
+        "type" : "object",
+        "properties" : {
+          "pendingStatus" : {
+            "type" : "string"
+          },
+          "pendingAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "approved" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "Sub" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string"
+          },
+          "planName" : {
+            "type" : "string"
+          },
+          "trial" : {
+            "type" : "boolean"
+          },
+          "trialEndsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "pricePaid" : {
+            "type" : "number"
+          },
+          "renewals" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -16340,6 +18766,9 @@
           },
           "planName" : {
             "type" : "string"
+          },
+          "trial" : {
+            "type" : "boolean"
           }
         }
       },
@@ -16640,16 +19069,13 @@
       "JsonNode" : {
         "type" : "object",
         "properties" : {
-          "empty" : {
-            "type" : "boolean"
-          },
           "array" : {
             "type" : "boolean"
           },
-          "null" : {
+          "empty" : {
             "type" : "boolean"
           },
-          "object" : {
+          "null" : {
             "type" : "boolean"
           },
           "float" : {
@@ -16658,26 +19084,11 @@
           "container" : {
             "type" : "boolean"
           },
-          "missingNode" : {
-            "type" : "boolean"
-          },
           "nodeType" : {
             "type" : "string",
             "enum" : [ "ARRAY", "BINARY", "BOOLEAN", "MISSING", "NULL", "NUMBER", "OBJECT", "POJO", "STRING" ]
           },
-          "string" : {
-            "type" : "boolean"
-          },
-          "integralNumber" : {
-            "type" : "boolean"
-          },
-          "valueNode" : {
-            "type" : "boolean"
-          },
-          "pojo" : {
-            "type" : "boolean"
-          },
-          "number" : {
+          "missingNode" : {
             "type" : "boolean"
           },
           "floatingPointNumber" : {
@@ -16686,29 +19097,47 @@
           "short" : {
             "type" : "boolean"
           },
-          "int" : {
+          "boolean" : {
             "type" : "boolean"
           },
           "long" : {
             "type" : "boolean"
           },
+          "object" : {
+            "type" : "boolean"
+          },
+          "string" : {
+            "type" : "boolean"
+          },
           "double" : {
             "type" : "boolean"
           },
-          "bigDecimal" : {
-            "type" : "boolean"
-          },
-          "bigInteger" : {
+          "pojo" : {
             "type" : "boolean"
           },
           "textual" : {
             "type" : "boolean",
             "deprecated" : true
           },
-          "boolean" : {
+          "number" : {
             "type" : "boolean"
           },
           "binary" : {
+            "type" : "boolean"
+          },
+          "int" : {
+            "type" : "boolean"
+          },
+          "valueNode" : {
+            "type" : "boolean"
+          },
+          "integralNumber" : {
+            "type" : "boolean"
+          },
+          "bigInteger" : {
+            "type" : "boolean"
+          },
+          "bigDecimal" : {
             "type" : "boolean"
           },
           "embeddedValue" : {

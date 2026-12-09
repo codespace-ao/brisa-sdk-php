@@ -35,4 +35,5 @@ curl https://api.brisa.ao/api/v1/products/PAR-M8/movements -H "Authorization: Be
 
 * `catalog.taxes()`: os impostos da empresa. Os de uma linha têm de coincidir com um destes.
 * `catalog.exemptionReasons()`: os motivos de isenção `M00`…`M94`, obrigatórios em linhas isentas.
+* `catalog.stampVerbas()`: as verbas do Imposto de Selo aceites pela AGT, com a taxa. Um imposto `IS` tem de ser uma destas.
 * `catalog.categories()`.

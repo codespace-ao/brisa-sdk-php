@@ -118,7 +118,8 @@ final class FeaturesTest extends TestCase
 
     public function testTheVersionIsTheOneTheChangelogSays(): void
     {
-        self::assertSame('0.3.0', Brisa::VERSION);
-        self::assertStringContainsString('## 0.3.0', (string) file_get_contents(__DIR__ . '/../../CHANGELOG.md'));
+        // the newest entry of the changelog is the version the SDK says it is
+        self::assertSame(1, preg_match('/^## (\d+\.\d+\.\d+)/m', (string) file_get_contents(__DIR__ . '/../../CHANGELOG.md'), $m));
+        self::assertSame($m[1], Brisa::VERSION);
     }
 }

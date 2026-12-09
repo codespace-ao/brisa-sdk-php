@@ -19,6 +19,12 @@ final class Catalog extends Resource
         return $this->http->request('GET', '/api/v1/catalog/exemption-reasons', [], $options)->data;
     }
 
+    /** @return list<array<string, mixed>> As verbas do Imposto de Selo aceites pela AGT (`verba`, `percentage`): um imposto `IS` tem de ser uma destas. */
+    public function stampVerbas(array $options = []): array
+    {
+        return $this->http->request('GET', '/api/v1/catalog/stamp-verbas', [], $options)->data;
+    }
+
     /** @return list<array<string, mixed>> */
     public function categories(array $options = []): array
     {
