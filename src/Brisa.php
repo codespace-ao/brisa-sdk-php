@@ -23,7 +23,7 @@ use Brisa\Resources\Stock;
  */
 final class Brisa
 {
-    public const VERSION = '0.4.0';
+    public const VERSION = '0.5.0';
 
     public readonly Documents $documents;
     public readonly Clients $clients;
