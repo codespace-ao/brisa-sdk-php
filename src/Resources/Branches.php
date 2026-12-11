@@ -13,6 +13,12 @@ final class Branches extends Resource
         return $this->http->request('GET', '/api/v1/branches', [], $options)->data;
     }
 
+    /** @return list<array<string, mixed>> as filiais em que esta chave pode trabalhar (noutra a API responde 403) */
+    public function mine(array $options = []): array
+    {
+        return $this->http->request('GET', '/api/v1/branches/mine', [], $options)->data;
+    }
+
     /** @return array<string, mixed> */
     public function get(string $code, array $options = []): array
     {

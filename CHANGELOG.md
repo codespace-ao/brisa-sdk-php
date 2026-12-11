@@ -1,5 +1,11 @@
 # Alterações
 
+## 0.5.0 - 2026-12-11
+
+- `branches->mine()`: as filiais em que a chave pode trabalhar (`GET /api/v1/branches/mine`).
+- Webhooks: `data.branch` (`id`, `code`, `name`) com a filial do evento (API v1.2.0).
+- Uma filial não permitida responde 403.
+
 ## 0.4.0 - 2026-12-09
 
 - `$brisa->documents->types()`: os tipos de documento e se a empresa os pode emitir agora (`open`, `closedReason`, e o que cada um exige).
